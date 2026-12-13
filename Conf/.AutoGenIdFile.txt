@@ -1,0 +1,3 @@
+Arch=AARCH64
+BuildDir=/home/luke/hakios/Project-LZRUS/Build/pongPkg/RELEASE_CLANGPDB
+PlatformGuid=B1604F78-DF37-4803-8BC0-BEF397B882B9
