@@ -38,6 +38,11 @@ XnuLoaderMain (
       break;
     }
 
+    // Keep the entry body inside the payload region before trusting Entry->Size.
+    if ((UINT8 *)(Entry + 1) + Entry->Size > End) {
+      break;
+    }
+
     if (AsciiStrnCmp (Entry->Name, "loader.efi", sizeof (Entry->Name)) == 0) {
       EFI_HANDLE Handle;
 

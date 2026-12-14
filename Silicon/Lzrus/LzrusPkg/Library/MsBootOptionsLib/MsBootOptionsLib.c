@@ -43,12 +43,14 @@ BuildFwLoadOption (
   Status = gBS->HandleProtocol (gImageHandle, &gEfiLoadedImageProtocolGuid, (VOID *)&mLoadedImageProtocol);
   if (EFI_ERROR (Status)) {
     DEBUG ((EFI_D_ERROR, "%a: Failed to Locate Loaded Image Protocol Handle! Status = %r\n", __FUNCTION__, Status));
+    FreePool (Description);
     return Status;
   }
 
   // Get Device Path
   DevicePath = AppendDevicePathNode (DevicePathFromHandle (mLoadedImageProtocol->DeviceHandle), (EFI_DEVICE_PATH_PROTOCOL *)&FileNode);
   if (DevicePath == NULL) {
+    FreePool (Description);
     return EFI_NOT_FOUND;
   }
 
@@ -57,8 +59,9 @@ BuildFwLoadOption (
   if (EFI_ERROR (Status)) {
     DEBUG ((EFI_D_ERROR, "%a: Failed to Initialize Boot Load Option! Status = %r\n", __FUNCTION__, Status));
 
-    // Free Buffer
+    // Free Buffers
     FreePool (DevicePath);
+    FreePool (Description);
 
     return Status;
   }

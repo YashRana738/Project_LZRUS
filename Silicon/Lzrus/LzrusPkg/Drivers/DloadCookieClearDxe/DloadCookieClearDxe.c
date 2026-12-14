@@ -39,7 +39,7 @@ DloadCookieClearEntry (
   After = MmioRead32 (TCSR_BOOT_MISC_DETECT);
 
   DEBUG ((
-    DEBUG_INFO,
+    DEBUG_WARN,
     "LZRUS: dload cookie %08x -> %08x (download mode cleared)\n",
     Before,
     After

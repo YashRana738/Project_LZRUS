@@ -454,13 +454,18 @@ KeypadSetState(
   ConsoleInDev->CapsLock            = FALSE;
   ConsoleInDev->IsSupportPartialKey = FALSE;
 
+  // Toggle-state bits are independent; a caller may set several at once, so
+  // test each with its own "if" rather than an else-if chain.
   if ((*KeyToggleState & EFI_SCROLL_LOCK_ACTIVE) == EFI_SCROLL_LOCK_ACTIVE) {
     ConsoleInDev->ScrollLock = TRUE;
-  } else if ((*KeyToggleState & EFI_NUM_LOCK_ACTIVE) == EFI_NUM_LOCK_ACTIVE) {
+  }
+  if ((*KeyToggleState & EFI_NUM_LOCK_ACTIVE) == EFI_NUM_LOCK_ACTIVE) {
     ConsoleInDev->NumLock = TRUE;
-  } else if ((*KeyToggleState & EFI_CAPS_LOCK_ACTIVE) == EFI_CAPS_LOCK_ACTIVE) {
+  }
+  if ((*KeyToggleState & EFI_CAPS_LOCK_ACTIVE) == EFI_CAPS_LOCK_ACTIVE) {
     ConsoleInDev->CapsLock = TRUE;
-  } else if ((*KeyToggleState & EFI_KEY_STATE_EXPOSED) == EFI_KEY_STATE_EXPOSED) {
+  }
+  if ((*KeyToggleState & EFI_KEY_STATE_EXPOSED) == EFI_KEY_STATE_EXPOSED) {
     ConsoleInDev->IsSupportPartialKey = TRUE;
   }
 

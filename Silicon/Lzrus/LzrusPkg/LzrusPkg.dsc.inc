@@ -86,7 +86,12 @@
   #
   # Boot Manager
   #
-  gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|3
+  # 0 = silent/immediate: no "[Volume Up] Boot Manager" window. The firmware's only job is to hand off to the
+  # HakiOS XNU loader (BootManager.c PlatformBootManagerUnableToBoot -> XnuLoaderMain); with no bootable OS it
+  # powers off cleanly. Was 3 (the Vol-Up menu window); dropped per final-build decision 2026-12-14. Note: at 0 a
+  # held Vol-Up no longer reliably reaches the Boot Manager (MSD / FFU / recovery) - acceptable since the image is
+  # RAM-booted and Android (the real bootloader) is untouched, so a power-cycle always recovers.
+  gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0
   gEfiMdeModulePkgTokenSpaceGuid.PcdBootManagerMenuFile|{ 0xDC, 0x5B, 0xC2, 0xEE, 0xF2, 0x67, 0x95, 0x4D, 0xB1, 0xD5, 0xF8, 0x1B, 0x20, 0x39, 0xD1, 0x1D }
   gEfiMdeModulePkgTokenSpaceGuid.PcdBootManagerInBootOrder|FALSE
   gEfiMdeModulePkgTokenSpaceGuid.PcdPlatformRecoverySupport|FALSE

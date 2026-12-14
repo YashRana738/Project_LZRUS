@@ -222,7 +222,7 @@ GetFrameBufferMemory (
   OUT EFI_PHYSICAL_ADDRESS *Base,
   OUT UINT64               *Length)
 {
-  EFI_MEMORY_REGION_DESCRIPTOR FbRegion;
+  EFI_MEMORY_REGION_DESCRIPTOR FbRegion = {0};
 
   // Locate "Display Reserved" Memory Region
   LocateMemoryRegionByName ("Display Reserved", &FbRegion);

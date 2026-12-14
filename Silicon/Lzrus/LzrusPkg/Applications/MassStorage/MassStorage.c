@@ -50,7 +50,8 @@ PrintUI (IN CHAR8 *Message)
 EFI_INPUT_KEY
 GetPressedKey (IN BOOLEAN Wait)
 {
-  EFI_INPUT_KEY Key;
+  // ReadKeyStroke leaves Key unset on EFI_NOT_READY; clear it so a no-key poll can't return a stale ScanCode.
+  EFI_INPUT_KEY Key = { 0, 0 };
 
   // Wait for Keypress
   if (Wait) {
@@ -128,7 +129,7 @@ AssignStorageHandles ()
   // Go thru each Storage
   for (UINT8 i = 0; i < ARRAY_SIZE (StorageGuid); i++) {
     // Compare Assigned and Assignable LUNs
-    if (AssignedMsdLuns + 1 == AssignableMsdLuns) {
+    if (AssignedMsdLuns == AssignableMsdLuns) {
       break;
     }
 

@@ -201,6 +201,11 @@ AslUpdateName (
       return EFI_BUFFER_TOO_SMALL;
     }
 
+    // Keep the overwrite inside the table (a value declared past Table->Length)
+    if ((UINTN)(TableEnd - (Current + 6)) < Length) {
+      return EFI_BUFFER_TOO_SMALL;
+    }
+
     // Overwrite Original Value
     CopyMem (Current + 6, Buffer, Length);
 

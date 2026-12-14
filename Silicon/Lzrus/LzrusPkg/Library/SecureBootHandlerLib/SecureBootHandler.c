@@ -162,10 +162,11 @@ ManageSiPolicy (
     }
   }
 
-  // Close SiPolicy
+cleanup:
+  // Close SiPolicy on both the success and the error paths (File is non-NULL,
+  // verified at entry); the error "goto cleanup" paths used to leak it.
   FsVolume->Close (File);
 
-cleanup:
   // Free Custom SiPolicy Content Buffer
   if (CustomFileContent != NULL) {
     FreePool (CustomFileContent);

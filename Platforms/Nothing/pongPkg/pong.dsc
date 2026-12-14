@@ -56,7 +56,8 @@
   gLzrusPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"Phone 2"
 
   #
-  # Simple Frame Buffer
+  # Simple Frame Buffer (SimpleFbDxe / FrameBufferSerialPortLib only; inert while
+  # USE_CUSTOM_DISPLAY_DRIVER = 1, where pong's GOP comes from the Qualcomm DisplayDxe blob)
   #
   gLzrusPkgTokenSpaceGuid.PcdFrameBufferWidth|1080
   gLzrusPkgTokenSpaceGuid.PcdFrameBufferHeight|2412

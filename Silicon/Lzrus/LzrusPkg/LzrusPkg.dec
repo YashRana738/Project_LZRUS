@@ -38,9 +38,9 @@
   gLzrusPkgTokenSpaceGuid.PcdFrameBufferDelay|0|UINT32|0x0000A003
 
   #
-  # Timer
+  # Timer (fallback arch-timer frequency, used only if CNTFRQ_EL0 reads 0; 19.2 MHz on these Qualcomm SoCs)
   #
-  gLzrusPkgTokenSpaceGuid.PcdTimerFreqOverwrite|0|UINT64|0x0000A100
+  gLzrusPkgTokenSpaceGuid.PcdTimerFreqOverwrite|19200000|UINT64|0x0000A100
 
   #
   # SMBIOS

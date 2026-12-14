@@ -184,6 +184,11 @@ PatchWinloadTransferToKernel (
     EFI_PHYSICAL_ADDRESS TransferToKernelAddr    = mWinloadBase + CodebaseSemester[i].TransferToKernelOffset;
     EFI_PHYSICAL_ADDRESS NewTransferToKernelAddr = TransferToKernelAddr - ShellCodeSize;
 
+    // No room to stage the shell code below the image base; skip this layout.
+    if (NewTransferToKernelAddr < mWinloadBase) {
+      continue;
+    }
+
     // Parse TransferToKernel Function
     for (EFI_PHYSICAL_ADDRESS Current = TransferToKernelAddr; Current < TransferToKernelAddr + (mWinloadEnd - TransferToKernelAddr); Current += ARM64_INSTRUCTION_LENGTH) {
       // Verify Branch Instruction

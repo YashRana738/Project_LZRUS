@@ -312,21 +312,32 @@ KeypadControllerDriverStart (
   goto exit;
 
 CleanUp:
-  if ((ConsoleIn != NULL) && (ConsoleIn->ConIn.WaitForKey != NULL)) {
-    gBS->CloseEvent (ConsoleIn->ConIn.WaitForKey);
-  } else if ((ConsoleIn != NULL) && (ConsoleIn->TimerEvent != NULL)) {
-    gBS->CloseEvent (ConsoleIn->TimerEvent);
-  } else if ((ConsoleIn != NULL) && (ConsoleIn->ConInEx.WaitForKeyEx != NULL)) {
-    gBS->CloseEvent (ConsoleIn->ConInEx.WaitForKeyEx);
-  } else if ((ConsoleIn != NULL) && (ConsoleIn->KeyNotifyProcessEvent != NULL)) {
-    gBS->CloseEvent (ConsoleIn->KeyNotifyProcessEvent);
-  }
+  //
+  // Close each event with its own "if": WaitForKey is created first and is set
+  // on most failure paths, so an "else if" chain would leave the later events -
+  // and the already-armed periodic timer - open while ConsoleIn is freed below,
+  // then fire their handlers against freed memory.
+  //
+  if (ConsoleIn != NULL) {
+    if ((ConsoleIn->ConIn).WaitForKey != NULL) {
+      gBS->CloseEvent ((ConsoleIn->ConIn).WaitForKey);
+    }
+    if (ConsoleIn->TimerEvent != NULL) {
+      gBS->CloseEvent (ConsoleIn->TimerEvent);
+    }
+    if (ConsoleIn->ConInEx.WaitForKeyEx != NULL) {
+      gBS->CloseEvent (ConsoleIn->ConInEx.WaitForKeyEx);
+    }
+    if (ConsoleIn->KeyNotifyProcessEvent != NULL) {
+      gBS->CloseEvent (ConsoleIn->KeyNotifyProcessEvent);
+    }
 
-  KbdFreeNotifyList(&ConsoleIn->NotifyList);
+    KbdFreeNotifyList (&ConsoleIn->NotifyList);
 
-  if ((ConsoleIn != NULL) && (ConsoleIn->ControllerNameTable != NULL)) {
-    FreeUnicodeStringTable (ConsoleIn->ControllerNameTable);
-  } else if (ConsoleIn != NULL) {
+    if (ConsoleIn->ControllerNameTable != NULL) {
+      FreeUnicodeStringTable (ConsoleIn->ControllerNameTable);
+    }
+
     gBS->FreePool (ConsoleIn);
   }
 
@@ -397,13 +408,20 @@ KeypadControllerDriverStop (
   //
   // Free other resources
   //
+  //
+  // Close each event with its own "if" (not "else if"): WaitForKey is set on a
+  // running device, so an else-if chain would leak WaitForKeyEx and
+  // KeyNotifyProcessEvent, which still reference ConsoleIn freed below.
+  //
   if ((ConsoleIn->ConIn).WaitForKey != NULL) {
     gBS->CloseEvent ((ConsoleIn->ConIn).WaitForKey);
     (ConsoleIn->ConIn).WaitForKey = NULL;
-  } else if (ConsoleIn->ConInEx.WaitForKeyEx != NULL) {
+  }
+  if (ConsoleIn->ConInEx.WaitForKeyEx != NULL) {
     gBS->CloseEvent (ConsoleIn->ConInEx.WaitForKeyEx);
     ConsoleIn->ConInEx.WaitForKeyEx = NULL;
-  } else if (ConsoleIn->KeyNotifyProcessEvent != NULL) {
+  }
+  if (ConsoleIn->KeyNotifyProcessEvent != NULL) {
     gBS->CloseEvent (ConsoleIn->KeyNotifyProcessEvent);
     ConsoleIn->KeyNotifyProcessEvent = NULL;
   }

@@ -12,7 +12,7 @@
 //
 // Windows Codebase Semesters
 //
-struct {
+STATIC struct {
   CHAR8  *Name;
   UINT16  TransferToKernelOffset;
   UINT32  TargetInstruction;

@@ -87,7 +87,11 @@ READ_LOCK_STATUS   = TRUE
   INF LzrusPkg/Drivers/RamManagerDxe/RamManagerDxe.inf
 
   # Download-mode cookie clear (prevents 900E RAM-dump on reset)
-  INF LzrusPkg/Drivers/DloadCookieClearDxe/DloadCookieClearDxe.inf
+  # DISABLED 2026-12-14: raw non-secure MmioAnd32 to TCSR_BOOT_MISC_DETECT (0x01FD3000) hangs
+  # early DXE on-device. The region is mapped NS_DEVICE but the dload bits are XPU write-protected
+  # (Android clears them via an SCM/TZ call), so the NS write faults. Re-enable only once the write
+  # goes through a TZ/SCM path and is validated on pong.
+  # INF LzrusPkg/Drivers/DloadCookieClearDxe/DloadCookieClearDxe.inf
 
   # SmBios
   INF MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf

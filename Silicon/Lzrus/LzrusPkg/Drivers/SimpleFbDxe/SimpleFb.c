@@ -91,7 +91,7 @@ GetFrameBufferInfos (
   OUT UINT32               *Height,
   OUT UINT32               *ColorDepth)
 {
-  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;
+  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion = {0};
 
   // Locate "Display Reserved" Memory Region
   LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);

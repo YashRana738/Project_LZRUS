@@ -46,8 +46,13 @@ ValidateMemoryMap (
 {
   BOOLEAN IsInvalid = FALSE;
 
-  // Verify Memory Region Count
+  // Verify Memory Region Count. ASSERT is a no-op in RELEASE, so also halt at
+  // runtime: MemoryPeim indexes a fixed-size stack array by this count.
   ASSERT (MemoryDescriptorCount - 1 < MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT);
+  if (MemoryDescriptorCount > MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT) {
+    DEBUG ((EFI_D_ERROR, "Memory Region Count (%u) exceeds Max (%u)!\n", (UINT32)MemoryDescriptorCount, (UINT32)MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT));
+    CpuDeadLoop ();
+  }
 
   // Sort Memory Regions
   PerformQuickSort (MemoryDescriptor, MemoryDescriptorCount, sizeof (EFI_MEMORY_REGION_DESCRIPTOR), CompareMemoryRegions);

@@ -23,7 +23,7 @@ STATIC
 VOID
 ClearFrameBuffer (VOID)
 {
-  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;
+  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion = {0};
 
   // Locate "Display Reserved" Memory Region
   LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
@@ -55,7 +55,7 @@ EFI_STATUS
 InitializeMemory (VOID)
 {
   EFI_STATUS                    Status;
-  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion;
+  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion = {0};
   EFI_HOB_HANDOFF_INFO_TABLE   *HobList;
 
   // Locate "DXE Heap" Memory Region
